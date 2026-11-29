@@ -13,7 +13,7 @@ export default function FormField({ label, error, children }: FormFieldProps) {
         {label}
         <span className="mt-2 block font-normal">{children}</span>
       </label>
-      {error && <p className="mt-2 text-sm font-medium text-fitness">{error}</p>}
+      {error && <p className="mt-2 text-sm font-medium text-error">{error}</p>}
     </div>
   );
 }

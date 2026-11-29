@@ -7,7 +7,7 @@ interface ButtonProps {
   type?: "button" | "submit";
 }
 
-const style = "inline-block rounded-full bg-ink px-5 py-2.5 font-semibold text-white hover:bg-ink/80";
+const style = "inline-block rounded-full bg-ink px-5 py-2.5 font-semibold text-paper hover:bg-learning hover:text-ink";
 
 export default function Button({ children, href, type = "button" }: ButtonProps) {
   if (href) {

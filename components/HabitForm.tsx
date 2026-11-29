@@ -6,7 +6,7 @@ import Button from "./Button";
 import FormField from "./FormField";
 import Select from "./Select";
 
-const inputStyle = "w-full rounded-full border-2 border-ink/15 bg-white px-4 py-2.5 outline-none focus:border-ink";
+const inputStyle = "w-full rounded-full border-2 border-ink/15 bg-surface px-4 py-2.5 outline-none focus:border-ink";
 
 export default function HabitForm() {
   const [name, setName] = useState("");
@@ -37,7 +37,7 @@ export default function HabitForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="max-w-md">
       {savedName && (
-        <p className="mb-6 rounded-2xl bg-health p-4 font-semibold text-white">Added &quot;{savedName}&quot; to your habits.</p>
+        <p className="mb-6 rounded-2xl bg-health p-4 font-semibold text-ink">Added &quot;{savedName}&quot; to your habits.</p>
       )}
 
       <FormField label="Habit name" error={errors.name}>

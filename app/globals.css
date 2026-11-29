@@ -4,12 +4,43 @@
   --font-sans: var(--font-bricolage);
 }
 
-/* app colours, used as bg-ink, text-health, etc. */
+/* app colours, used as bg-ink, text-health, etc.
+   Palette: Honeydew #EAF7EC, Dust Grey #E2D9D9, Soft Blossom #DEAFC2,
+   Petal Pink #D480BB, Bright Lavender #A775C9.
+   The pastels are too light for white text, so text on them uses ink (deep plum). */
 @theme {
-  --color-ink: #1b1f3b;
-  --color-paper: #eef0f6;
-  --color-health: #0b7a6e;
-  --color-fitness: #c22d63;
-  --color-learning: #2448c7;
-  --color-mind: #6a3fc4;
+  --color-ink: #2b1b45; /* deep plum: text, navbar line, buttons */
+  --color-paper: #f4faf5; /* page background, a lighter Honeydew */
+  --color-surface: #ffffffb8; /* frosted white for inputs and unchecked rows */
+  --color-muted: #e2d9d9; /* Dust Grey: subtle fills and borders */
+  --color-error: #a12d6e; /* readable pink for error text */
+
+  /* category colours */
+  --color-health: #a8ddb5; /* mint, a deeper Honeydew */
+  --color-fitness: #d480bb; /* Petal Pink */
+  --color-learning: #a775c9; /* Bright Lavender */
+  --color-mind: #deafc2; /* Soft Blossom */
+
+  /* streak number pop when a habit is checked off */
+  --animate-pop: pop 350ms ease-out;
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.4);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* page background: Bright Lavender top-left, Soft Blossom bottom-right, Honeydew between */
+body {
+  background-color: #eaf7ec;
+  background-image:
+    radial-gradient(at 0% 0%, #c6a2dc 0%, transparent 55%),
+    radial-gradient(at 100% 100%, #e6a9cc 0%, transparent 55%);
+  background-attachment: fixed;
 }

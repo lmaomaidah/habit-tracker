@@ -10,7 +10,7 @@ const links = [
 
 export default function Navbar() {
   return (
-    <nav className="border-b-2 border-ink">
+    <nav className="bg-ink text-paper">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5">
         <Link href="/" className="text-2xl font-extrabold tracking-tight">Habit Tracker</Link>
         <div className="flex flex-wrap gap-5 font-medium">

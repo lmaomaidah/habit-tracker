@@ -11,7 +11,7 @@ export default function Select({ value, options, placeholder, onChange }: Select
       value={value}
       aria-label={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-full border-2 border-ink/15 bg-white px-4 py-2.5 outline-none focus:border-ink"
+      className="w-full rounded-full border-2 border-ink/15 bg-surface px-4 py-2.5 outline-none focus:border-ink"
     >
       <option value="">{placeholder}</option>
       {options.map((option) => (
