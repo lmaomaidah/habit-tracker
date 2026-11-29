@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CategoryIcon from "@/components/CategoryIcon";
 import WeekDots from "@/components/WeekDots";
 import { notFound } from "next/navigation";
-import { categoryColors, getHabit, habits } from "@/data/habits";
+import { categoryColors, habits } from "@/data/habits";
 import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 
@@ -11,16 +11,9 @@ export function generateStaticParams() {
   return habits.map((habit) => ({ id: habit.id }));
 }
 
-// "7" reads better as "every day", and 1 should not say "1 times"
-function goalText(timesPerWeek: number): string {
-  if (timesPerWeek === 7) return "every day";
-  if (timesPerWeek === 1) return "once a week";
-  return `${timesPerWeek} times a week`;
-}
-
 export async function generateMetadata({ params }: PageProps<"/habits/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const habit = getHabit(id);
+  const habit = habits.find((h) => h.id === id);
   return {
     title: habit ? habit.name : "Habit not found",
     description: habit ? habit.description : "This habit does not exist.",
@@ -29,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/habits/[id]">): P
 
 export default async function HabitDetailPage({ params }: PageProps<"/habits/[id]">) {
   const { id } = await params;
-  const habit = getHabit(id);
+  const habit = habits.find((h) => h.id === id);
 
   if (!habit) notFound(); // unknown id shows app/not-found.tsx
 
@@ -49,14 +42,10 @@ export default async function HabitDetailPage({ params }: PageProps<"/habits/[id
         </p>
       </div>
       <p className="mb-2 text-lg">{habit.description}</p>
-<<<<<<< HEAD
-      <p className="mb-8 text-lg text-ink/70">Goal: {goalText(habit.timesPerWeek)}</p>
-=======
       <p className="mb-3 text-lg text-ink/70">Goal: {habit.timesPerWeek} times a week</p>
       <div className="mb-8">
         <WeekDots days={habit.timesPerWeek} />
       </div>
->>>>>>> ce066f8 (clearer progress display)
       <Button href="/habits">Back to habits</Button>
     </div>
   );
