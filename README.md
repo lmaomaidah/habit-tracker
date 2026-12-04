@@ -36,6 +36,7 @@ Open http://localhost:3000.
 | `AUTH_SECRET` | random secret for signing session cookies, made with `npx auth secret` |
 | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth app, callback `http://localhost:3000/api/auth/callback/github` |
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway key, used by the habit ideas page |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | optional: a free Gemini key from Google AI Studio; when set, the habit ideas page uses Gemini instead |
 
 ## Test logins
 
@@ -127,4 +128,4 @@ Each member owns one area: they built it, they explain it in the video, and thei
 ## AI tools used
 
 - Claude Code: wrote much of the backend and page code with us (schema, auth, API routes, server actions, pages), tested it, drew the ERD, and helped write this README and with Git
-- Vercel AI SDK with Claude Haiku 5.5 through AI Gateway: powers the habit ideas page in the app
+- Vercel AI SDK with Claude Haiku 5.5 through AI Gateway, or Gemini when a Gemini key is set: powers the habit ideas page in the app

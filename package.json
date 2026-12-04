@@ -10,6 +10,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.132",
     "@prisma/client": "^6.19.3",
     "ai": "^7.0.188",
     "bcryptjs": "^3.0.3",

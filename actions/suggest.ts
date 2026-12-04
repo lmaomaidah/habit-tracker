@@ -1,6 +1,7 @@
 "use server";
 
 import { generateText, Output } from "ai";
+import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
@@ -8,7 +9,10 @@ import { requireUser } from "@/lib/session";
 export type Suggestion = { name: string; description: string; timesPerWeek: number; categoryId: string; categoryName: string };
 export type SuggestState = { error?: string; suggestions?: Suggestion[] };
 
-// asks the AI model (through Vercel AI Gateway) for three habits that fit the user's goal
+// with a Gemini key (free from Google AI Studio) we use Gemini, otherwise Claude through Vercel AI Gateway
+const model = process.env.GOOGLE_GENERATIVE_AI_API_KEY ? google("gemini-flash-latest") : "anthropic/claude-haiku-5.5";
+
+// asks the AI model for three habits that fit the user's goal
 export async function suggestHabits(_prev: SuggestState, formData: FormData): Promise<SuggestState> {
   await requireUser();
   const goal = String(formData.get("goal") ?? "").trim();
@@ -20,7 +24,7 @@ export async function suggestHabits(_prev: SuggestState, formData: FormData): Pr
 
   try {
     const { output } = await generateText({
-      model: "anthropic/claude-haiku-5.5",
+      model,
       // the schema makes the model answer in this exact shape, and the answer is checked against it
       output: Output.object({
         schema: z.object({
