@@ -2,12 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { links, linkStyle } from "@/data/navLinks";
+import { linkStyle } from "@/data/navLinks";
 
-export default function NavLinks() {
+interface NavLinksProps {
+  links: { href: string; label: string }[];
+}
+
+export default function NavLinks({ links }: NavLinksProps) {
   const pathname = usePathname();
 
-  // the longest matching link wins, so /habits/new highlights "Add habit" and /habits/3 highlights "Habits"
+  // the longest matching link wins, so /dashboard/habits highlights "My habits" and not "Today"
   const current = links
     .filter((link) => (link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`)))
     .sort((a, b) => b.href.length - a.href.length)[0];

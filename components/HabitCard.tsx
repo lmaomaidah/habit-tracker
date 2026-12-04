@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { categoryColors, type Habit } from "@/data/habits";
+import { categoryColors } from "@/lib/colors";
+import type { Habit } from "@/lib/habits";
 import Badge from "./Badge";
 import CategoryIcon from "./CategoryIcon";
 import WeekDots from "./WeekDots";
@@ -11,15 +12,15 @@ interface HabitCardProps {
 export default function HabitCard({ habit }: HabitCardProps) {
   return (
     <Link
-      href={`/habits/${habit.id}`}
-      className={`${categoryColors[habit.category]} flex flex-col justify-between gap-8 rounded-3xl p-5 text-ink motion-safe:transition-transform motion-safe:hover:-rotate-1`}
+      href={`/dashboard/habits/${habit.id}`}
+      className={`${categoryColors[habit.category.color]} flex flex-col justify-between gap-8 rounded-3xl p-5 text-ink motion-safe:transition-transform motion-safe:hover:-rotate-1`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="mb-2 text-xl font-bold leading-tight">{habit.name}</h2>
-          <Badge label={habit.category} />
+          <Badge label={habit.category.name} />
         </div>
-        <CategoryIcon category={habit.category} />
+        <CategoryIcon color={habit.category.color} />
       </div>
       <div>
         <p>

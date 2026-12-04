@@ -1,7 +1,7 @@
 "use client"; // needs useState for the search box and filter
 
 import { useState } from "react";
-import { categories, type Habit } from "@/data/habits";
+import type { Habit } from "@/lib/habits";
 import HabitCard from "./HabitCard";
 import SearchBar from "./SearchBar";
 import Select from "./Select";
@@ -15,11 +15,12 @@ export default function HabitList({ habits }: HabitListProps) {
   const [category, setCategory] = useState("");
 
   const query = search.trim().toLowerCase(); // ignore spaces around the search text
+  const categories = [...new Set(habits.map((habit) => habit.category.name))]; // each category once
 
   const shown = habits.filter(
     (habit) =>
       habit.name.toLowerCase().includes(query) &&
-      (category === "" || habit.category === category)
+      (category === "" || habit.category.name === category)
   );
 
   return (
