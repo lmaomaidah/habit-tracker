@@ -3,7 +3,7 @@ import { z } from "zod";
 // every form and API body is checked with one of these before it reaches the database
 
 // what a server action sends back to its form: an error per field, or one message
-export type FormState = { errors?: Record<string, string>; message?: string };
+export type FormState = { errors?: Record<string, string>; message?: string; values?: Record<string, string> };
 
 // emails are trimmed and lowercased first, so "Ali@Test.com " and "ali@test.com" are the same account
 const email = z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address."));

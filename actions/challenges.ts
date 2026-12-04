@@ -24,7 +24,7 @@ export async function leaveChallenge(challengeId: string) {
 export async function createChallenge(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser(["COACH", "ADMIN"]);
   const parsed = challengeSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { errors: fieldErrors(parsed.error) };
+  if (!parsed.success) return { errors: fieldErrors(parsed.error), values: Object.fromEntries(formData) as Record<string, string> };
 
   await prisma.challenge.create({ data: { ...parsed.data, coachId: user.id } });
   revalidatePath("/coach");

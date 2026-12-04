@@ -14,15 +14,15 @@ export default function ChallengeForm() {
       {state.message && <p className="mb-5 rounded-2xl bg-health p-4 font-semibold">{state.message}</p>}
 
       <FormField label="Title" error={errors.title}>
-        <input name="title" className={inputStyle} />
+        <input name="title" defaultValue={state.values?.title} className={inputStyle} />
       </FormField>
 
       <FormField label="Description" error={errors.description}>
-        <input name="description" className={inputStyle} />
+        <input name="description" defaultValue={state.values?.description} className={inputStyle} />
       </FormField>
 
       <FormField label="Length in days" error={errors.durationDays}>
-        <input name="durationDays" type="number" className={inputStyle} />
+        <input name="durationDays" type="number" defaultValue={state.values?.durationDays} className={inputStyle} />
       </FormField>
 
       <Button type="submit" disabled={pending}>{pending ? "Creating..." : "Create challenge"}</Button>
