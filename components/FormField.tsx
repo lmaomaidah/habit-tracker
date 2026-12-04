@@ -6,6 +6,9 @@ interface FormFieldProps {
   children: ReactNode; // the input itself
 }
 
+// shared look for text inputs and selects in every form
+export const inputStyle = "w-full rounded-full border-2 border-ink/15 bg-surface px-4 py-2.5 outline-none focus:border-ink";
+
 export default function FormField({ label, error, children }: FormFieldProps) {
   return (
     <div className="mb-5">

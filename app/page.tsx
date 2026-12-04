@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { habits } from "@/data/habits";
 import Button from "@/components/Button";
-import HabitCard from "@/components/HabitCard";
+import ChallengeCard from "@/components/ChallengeCard";
 import Sparkle from "@/components/Sparkle";
+import { today } from "@/lib/dates";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Home | Habit Tracker", // the layout's title template skips the home page, so write it out
   description: "Build better habits by checking them off every day.",
 };
 
-export default function HomePage() {
-  const byStreak = [...habits].sort((a, b) => b.streak - a.streak);
-  const best = byStreak[0];
+export default async function HomePage() {
+  const user = await getCurrentUser();
+  // a server component reads the database directly
+  const checkInsToday = await prisma.checkIn.count({ where: { date: today() } });
+  const challenges = await prisma.challenge.findMany({
+    select: { id: true, title: true, description: true, durationDays: true, userIds: true },
+    orderBy: { createdAt: "desc" },
+    take: 3,
+  });
 
   return (
     <div>
@@ -24,12 +32,18 @@ export default function HomePage() {
             Pick a few habits, check them off every day and watch your streaks grow.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/today">Check off today</Button>
-            <Button href="/habits">Browse habits</Button>
+            {user ? (
+              <Button href="/dashboard">Check off today</Button>
+            ) : (
+              <>
+                <Button href="/register">Create an account</Button>
+                <Button href="/login">Log in</Button>
+              </>
+            )}
           </div>
         </div>
 
-        {/* the longest streak, shown inside the brand sparkle */}
+        {/* today's check-ins across everyone, shown inside the brand sparkle */}
         <div className="mx-auto w-full max-w-sm">
           <div className="relative aspect-square">
             <Sparkle className="absolute inset-0 size-full text-learning" />
@@ -37,18 +51,17 @@ export default function HomePage() {
             <Sparkle className="absolute bottom-6 left-0 size-11 text-mind" />
             <Sparkle className="absolute left-6 top-10 size-7 text-health" />
             <div className="absolute inset-0 flex flex-col items-center justify-center text-ink">
-              <span className="text-8xl font-extrabold leading-none">{best.streak}</span>
-              <span className="mt-1 font-semibold">day streak</span>
+              <span className="text-8xl font-extrabold leading-none">{checkInsToday}</span>
+              <span className="mt-1 font-semibold">check-ins today</span>
             </div>
           </div>
-          <p className="mt-4 text-center font-medium">Longest streak right now: {best.name}</p>
         </div>
       </section>
 
-      <h2 className="mb-4 text-2xl font-bold">More strong streaks</h2>
+      <h2 className="mb-4 text-2xl font-bold">Join a challenge</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {byStreak.slice(1, 4).map((habit) => (
-          <HabitCard key={habit.id} habit={habit} />
+        {challenges.map(({ userIds, ...challenge }) => (
+          <ChallengeCard key={challenge.id} challenge={{ ...challenge, participants: userIds.length }} />
         ))}
       </div>
     </div>

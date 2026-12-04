@@ -1,0 +1,79 @@
+// MongoDB has no Prisma migrations: the schema is applied with `npx prisma db push`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  COACH
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String   @unique
+  password  String? // bcrypt hash; empty for GitHub logins
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+
+  habits Habit[] // one-to-many: a user owns many habits
+
+  coaching Challenge[] @relation("Coach") // challenges this coach created
+
+  // many-to-many: a user joins many challenges, a challenge has many users
+  challengeIds String[]    @db.ObjectId
+  challenges   Challenge[] @relation("Participants", fields: [challengeIds], references: [id])
+}
+
+model Category {
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId
+  name   String  @unique
+  color  String // health | fitness | learning | mind, picks the colour in the UI
+  habits Habit[]
+}
+
+model Habit {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  description  String   @default("")
+  timesPerWeek Int
+  createdAt    DateTime @default(now())
+
+  userId     String   @db.ObjectId
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId String   @db.ObjectId
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  checkIns CheckIn[]
+}
+
+// one row per habit per day it was done
+model CheckIn {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  date    String // "2026-12-03"
+  habitId String @db.ObjectId
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+}
+
+model Challenge {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  description  String
+  durationDays Int
+  createdAt    DateTime @default(now())
+
+  coachId String @db.ObjectId
+  coach   User   @relation("Coach", fields: [coachId], references: [id], onDelete: Cascade)
+
+  userIds      String[] @db.ObjectId
+  participants User[]   @relation("Participants", fields: [userIds], references: [id])
+}
