@@ -122,7 +122,7 @@ Each member owns one area: they built it, they explain it in the video, and thei
 ## Links
 
 - Repository: https://github.com/lmaomaidah/habit-tracker
-- Live site: https://habit-tracker-g17.vercel.app
+- Live site: https://habit-tracker-g17-live.vercel.app
 - Video: _add Google Drive or YouTube link_
 
 ## AI tools used
