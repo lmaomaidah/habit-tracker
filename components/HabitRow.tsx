@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryColors } from "@/lib/colors";
+import { categoryColors, categoryTints } from "@/lib/colors";
 import type { Habit } from "@/lib/habits";
 import CategoryIcon from "./CategoryIcon";
 
@@ -12,7 +12,8 @@ export default function HabitRow({ habit }: HabitRowProps) {
   return (
     <Link
       href={`/dashboard/habits/${habit.id}`}
-      className="flex items-center gap-4 px-5 py-4 outline-offset-[-4px] hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-ink"
+            className={`${categoryTints[habit.category.color]} flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`
+        }
     >
       <CategoryIcon color={habit.category.color} bubble={categoryColors[habit.category.color]} />
       <span className="min-w-0 flex-1 truncate text-lg font-semibold">{habit.name}</span>

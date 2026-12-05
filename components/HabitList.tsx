@@ -52,7 +52,7 @@ export default function HabitList({ habits }: HabitListProps) {
 
       {/* one list with thin dividers between rows, instead of a grid of separate cards */}
       {shown.length > 0 && (
-        <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl bg-surface">
+        <ul className="space-y-2">
           {shown.map((habit) => (
             <li key={habit.id}>
               <HabitRow habit={habit} />
