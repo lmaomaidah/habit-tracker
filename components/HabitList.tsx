@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Habit } from "@/lib/habits";
-import HabitCard from "./HabitCard";
+import HabitRow from "./HabitRow";
 import SearchBar from "./SearchBar";
 import Select from "./Select";
 
@@ -50,11 +50,16 @@ export default function HabitList({ habits }: HabitListProps) {
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((habit) => (
-          <HabitCard key={habit.id} habit={habit} />
-        ))}
-      </div>
+      {/* one list with thin dividers between rows, instead of a grid of separate cards */}
+      {shown.length > 0 && (
+        <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl bg-surface">
+          {shown.map((habit) => (
+            <li key={habit.id}>
+              <HabitRow habit={habit} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

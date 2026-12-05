@@ -1,6 +1,7 @@
 interface CategoryIconProps {
   color: string; // the category colour name, which also picks the icon
   size?: "md" | "lg";
+  bubble?: string; // background class for the circle, frosted white by default
 }
 
 // one simple line icon per category, drawn on a 24x24 grid
@@ -16,10 +17,10 @@ const sizes = {
   lg: { bubble: "size-20 rounded-3xl", icon: "size-10" },
 };
 
-export default function CategoryIcon({ color, size = "md" }: CategoryIconProps) {
+export default function CategoryIcon({ color, size = "md", bubble = "bg-surface" }: CategoryIconProps) {
   const shape = sizes[size];
   return (
-    <span className={`${shape.bubble} inline-flex shrink-0 items-center justify-center bg-surface`}>
+        <span className={`${shape.bubble} ${bubble} inline-flex shrink-0 items-center justify-center`}>
       <svg
         viewBox="0 0 24 24"
         fill="none"
