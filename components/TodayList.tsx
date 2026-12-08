@@ -57,7 +57,7 @@ export default function TodayList({ habits }: TodayListProps) { // the component
       </div> {/* end of panel */}
 
       {/* the roast card: changes every time you tick or untick something */}
-      <div key={roast.title} className="mb-6 rounded-3xl border-2 border-dashed border-ink/30 p-5 motion-safe:animate-pop" aria-live="polite"> {/* dashed card that pops when the roast changes (screen readers read it out) */}
+      <div key={roast.line}className="mb-6 rounded-3xl border-2 border-dashed border-ink/30 p-5 motion-safe:animate-pop" aria-live="polite"> {/* dashed card that pops when the roast changes (screen readers read it out) */}
         <p className="text-sm font-semibold uppercase tracking-wide text-ink/60">Your personality today</p> {/* small label */}
         <p className="text-2xl font-extrabold">{roast.title}</p> {/* the rude title */}
         <p className="mt-1 text-ink/80">{roast.line}</p> {/* the insult */}
