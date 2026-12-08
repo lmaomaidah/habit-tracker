@@ -4,6 +4,7 @@ import { useState } from "react"; // React tool to remember values that change
 import { toggleCheckIn } from "@/actions/habits"; // the server function that saves a tick
 import { categoryColors } from "@/lib/colors"; // colour name -> background colour
 import type { Habit } from "@/lib/habits"; // the type of a habit
+import { roastFor } from "@/lib/roast"; // picks a rude personality from today's ticks
 
 interface TodayListProps { // what this component needs
   habits: Habit[]; // the user's habits
@@ -23,6 +24,8 @@ export default function TodayList({ habits }: TodayListProps) { // the component
   const total = habits.length; // how many habits in total
   const percent = total === 0 ? 0 : Math.round((done.length / total) * 100); // how many are done, as a percent
   const allDone = total > 0 && done.length === total; // true if every habit is ticked
+
+  const roast = roastFor(habits.filter((h) => done.includes(h.id)).map((h) => h.category.color), total); // today's insult, based on what's ticked
 
   if (total === 0) return <p className="text-ink/70">No habits yet. Add one to start your first streak.</p>; // no habits: show a message instead
 
@@ -52,6 +55,13 @@ export default function TodayList({ habits }: TodayListProps) { // the component
           /> {/* end of filled part */}
         </div> {/* end of track */}
       </div> {/* end of panel */}
+
+      {/* the roast card: changes every time you tick or untick something */}
+      <div key={roast.title} className="mb-6 rounded-3xl border-2 border-dashed border-ink/30 p-5 motion-safe:animate-pop" aria-live="polite"> {/* dashed card that pops when the roast changes (screen readers read it out) */}
+        <p className="text-sm font-semibold uppercase tracking-wide text-ink/60">Your personality today</p> {/* small label */}
+        <p className="text-2xl font-extrabold">{roast.title}</p> {/* the rude title */}
+        <p className="mt-1 text-ink/80">{roast.line}</p> {/* the insult */}
+      </div> {/* end of roast card */}
 
       <ul className="space-y-2"> {/* the list of habits */}
         {habits.map((habit) => { // for each habit

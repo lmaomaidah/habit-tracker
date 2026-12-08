@@ -16,13 +16,15 @@ export const metadata: Metadata = { // default browser tab title and description
 
 // the outer frame shared by every page
 export default function RootLayout({ children }: LayoutProps<"/">) { // children = the page being shown
+  // note: no comments on the <html> lines, because even one space inside <html> breaks the page
+  // <html> = the page, in English, with our font; <body> = everything you see, stacked top to bottom
   return ( // what every page is wrapped in
-    <html lang="en" className={`${bricolage.variable} h-full antialiased`}> {/* the page, in English, with our font */}
-      <body className="flex min-h-full flex-col font-sans text-ink"> {/* the body, stacked top to bottom */}
+    <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans text-ink">
         <Navbar /> {/* menu bar at the top */}
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main> {/* the page content in the middle */}
         <Footer /> {/* footer at the bottom */}
-      </body> {/* end of body */}
+      </body>
     </html> // end of page
   ); // end of the frame
 } // end of RootLayout
