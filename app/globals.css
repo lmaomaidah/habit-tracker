@@ -1,46 +1,46 @@
-@import "tailwindcss";
+@import "tailwindcss"; /* load Tailwind, the CSS tool we use for styling */
 
-@theme inline {
-  --font-sans: var(--font-bricolage);
-}
+@theme inline { /* theme settings that point to other variables */
+  --font-sans: var(--font-bricolage); /* use the Bricolage font as our main font */
+} /* end of inline theme */
 
-/* app colours, used as bg-ink, text-health, etc.
+/* our app colours, used in class names like bg-ink or text-health
    Palette: Honeydew #EAF7EC, Dust Grey #E2D9D9, Soft Blossom #DEAFC2,
    Petal Pink #D480BB, Bright Lavender #A775C9.
-   The pastels are too light for white text, so text on them uses ink (deep plum). */
-@theme {
-  --color-ink: #2b1b45; /* deep plum: text, navbar line, buttons */
-  --color-paper: #f4faf5; /* page background, a lighter Honeydew */
-  --color-surface: #ffffffb8; /* frosted white for inputs and unchecked rows */
-  --color-muted: #e2d9d9; /* Dust Grey: subtle fills and borders */
-  --color-error: #a12d6e; /* readable pink for error text */
+   The pastel colours are too light for white text, so text on them is dark plum (ink). */
+@theme { /* our colour and animation settings */
+  --color-ink: #2b1b45; /* dark plum: text, navbar line, buttons */
+  --color-paper: #f4faf5; /* light page background */
+  --color-surface: #ffffffb8; /* see-through white for boxes and inputs */
+  --color-muted: #e2d9d9; /* soft grey for light fills and borders */
+  --color-error: #a12d6e; /* dark pink for error text */
 
   /* category colours */
-  --color-health: #a8ddb5; /* mint, a deeper Honeydew */
-  --color-fitness: #d480bb; /* Petal Pink */
-  --color-learning: #a775c9; /* Bright Lavender */
-  --color-mind: #deafc2; /* Soft Blossom */
+  --color-health: #a8ddb5; /* mint green for Health */
+  --color-fitness: #d480bb; /* pink for Fitness */
+  --color-learning: #a775c9; /* lavender for Learning */
+  --color-mind: #deafc2; /* soft pink for Mind */
 
-  /* streak number pop when a habit is checked off */
-  --animate-pop: pop 350ms ease-out;
-  @keyframes pop {
-    0% {
-      transform: scale(1);
-    }
-    40% {
-      transform: scale(1.4);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-}
+  /* the streak number "pops" when a habit is ticked */
+  --animate-pop: pop 350ms ease-out; /* use the pop animation, 0.35 seconds long */
+  @keyframes pop { /* the steps of the pop animation */
+    0% { /* at the start */
+      transform: scale(1); /* normal size */
+    } /* end of start */
+    40% { /* a bit in */
+      transform: scale(1.4); /* grow bigger */
+    } /* end of middle */
+    100% { /* at the end */
+      transform: scale(1); /* back to normal size */
+    } /* end of end */
+  } /* end of keyframes */
+} /* end of theme */
 
-/* page background: Bright Lavender top-left, Soft Blossom bottom-right, Honeydew between */
-body {
-  background-color: #eaf7ec;
-  background-image:
-    radial-gradient(at 0% 0%, #c6a2dc 0%, transparent 55%),
-    radial-gradient(at 100% 100%, #e6a9cc 0%, transparent 55%);
-  background-attachment: fixed;
-}
+/* page background: lavender top-left, pink bottom-right, light green in between */
+body { /* the whole page */
+  background-color: #eaf7ec; /* light green base colour */
+  background-image: /* colour blobs on top of the base */
+    radial-gradient(at 0% 0%, #c6a2dc 0%, transparent 55%), /* lavender glow in the top-left corner */
+    radial-gradient(at 100% 100%, #e6a9cc 0%, transparent 55%); /* pink glow in the bottom-right corner */
+  background-attachment: fixed; /* background stays still when scrolling */
+} /* end of body */

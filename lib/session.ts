@@ -1,30 +1,30 @@
-import { cache } from "react";
-import { redirect } from "next/navigation";
-import { auth } from "@/auth";
-import { prisma } from "./prisma";
+import { cache } from "react"; // remembers a result during one page load so we don't repeat work
+import { redirect } from "next/navigation"; // sends the user to another page
+import { auth } from "@/auth"; // reads who is logged in from the login cookie
+import { prisma } from "./prisma"; // our connection to the database
 
-// the logged-in user, read fresh from the database (so a role change by an admin applies at once)
-// cache() means several calls in one request only hit the database once
-export const getCurrentUser = cache(async () => {
-  const session = await auth();
-  if (!session?.user?.id) return null;
-  return prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { id: true, name: true, email: true, role: true }, // never the password hash
-  });
-});
+// gets the logged-in user fresh from the database (so role changes by an admin apply right away)
+// cache() means if we ask many times in one page load, the database is only asked once
+export const getCurrentUser = cache(async () => { // the function, wrapped in cache
+  const session = await auth(); // read the login cookie
+  if (!session?.user?.id) return null; // nobody logged in
+  return prisma.user.findUnique({ // load the user from the database
+    where: { id: session.user.id }, // find by id
+    select: { id: true, name: true, email: true, role: true }, // only these fields (never the password)
+  }); // end of findUnique
+}); // end of getCurrentUser
 
-// for pages and server actions: send logged-out users to login, wrong roles to /forbidden
-export async function requireUser(roles?: string[]) {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
-  if (roles && !roles.includes(user.role)) redirect("/forbidden");
-  return user;
-}
+// for pages and actions: not logged in -> login page, wrong role -> "forbidden" page
+export async function requireUser(roles?: string[]) { // roles = who is allowed (empty means anyone logged in)
+  const user = await getCurrentUser(); // get the logged-in user
+  if (!user) redirect("/login"); // not logged in: go to login
+  if (roles && !roles.includes(user.role)) redirect("/forbidden"); // wrong role: go to forbidden page
+  return user; // allowed: give back the user
+} // end of requireUser
 
-// where each role lands after login
-export function homeFor(role: string): string {
-  if (role === "ADMIN") return "/admin";
-  if (role === "COACH") return "/coach";
-  return "/dashboard";
-}
+// the page each role goes to after logging in
+export function homeFor(role: string): string { // role = the user's role
+  if (role === "ADMIN") return "/admin"; // admins go to the admin page
+  if (role === "COACH") return "/coach"; // coaches go to the coach page
+  return "/dashboard"; // everyone else goes to the dashboard
+} // end of homeFor

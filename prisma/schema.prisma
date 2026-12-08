@@ -1,79 +1,78 @@
-// MongoDB has no Prisma migrations: the schema is applied with `npx prisma db push`
+// this file describes our database tables; apply it with `npx prisma db push`
 
-generator client {
-  provider = "prisma-client-js"
-}
+generator client { // tells Prisma to make code we can use to talk to the database
+  provider = "prisma-client-js" // make JavaScript/TypeScript code
+} // end of generator
 
-datasource db {
-  provider = "mongodb"
-  url      = env("DATABASE_URL")
-}
+datasource db { // where the database is
+  provider = "mongodb" // we use MongoDB
+  url      = env("DATABASE_URL") // the database address comes from the .env file
+} // end of datasource
 
-enum Role {
-  USER
-  COACH
-  ADMIN
-}
+enum Role { // the roles a user can have
+  USER // normal user
+  COACH // can create challenges
+  ADMIN // can manage everything
+} // end of Role
 
-model User {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  email     String   @unique
-  password  String? // bcrypt hash; empty for GitHub logins
-  role      Role     @default(USER)
-  createdAt DateTime @default(now())
+model User { // the users table
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId // unique id, made automatically
+  name      String // the user's name
+  email     String   @unique // the user's email (no two users can share one)
+  password  String? // scrambled password; empty for GitHub logins
+  role      Role     @default(USER) // the user's role, USER by default
+  createdAt DateTime @default(now()) // when the account was made
 
-  habits Habit[] // one-to-many: a user owns many habits
+  habits Habit[] // the habits this user owns
 
-  coaching Challenge[] @relation("Coach") // challenges this coach created
+  coaching Challenge[] @relation("Coach") // challenges this user created as a coach
 
-  // many-to-many: a user joins many challenges, a challenge has many users
-  challengeIds String[]    @db.ObjectId
-  challenges   Challenge[] @relation("Participants", fields: [challengeIds], references: [id])
-}
+  // challenges this user joined (a user joins many challenges, a challenge has many users)
+  challengeIds String[]    @db.ObjectId // ids of the joined challenges
+  challenges   Challenge[] @relation("Participants", fields: [challengeIds], references: [id]) // the joined challenges themselves
+} // end of User
 
-model Category {
-  id     String  @id @default(auto()) @map("_id") @db.ObjectId
-  name   String  @unique
-  color  String // health | fitness | learning | mind, picks the colour in the UI
-  habits Habit[]
-}
+model Category { // the categories table
+  id     String  @id @default(auto()) @map("_id") @db.ObjectId // unique id, made automatically
+  name   String  @unique // category name (no duplicates)
+  color  String // colour name: health, fitness, learning or mind
+  habits Habit[] // habits in this category
+} // end of Category
 
-model Habit {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  name         String
-  description  String   @default("")
-  timesPerWeek Int
-  createdAt    DateTime @default(now())
+model Habit { // the habits table
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId // unique id, made automatically
+  name         String // habit name
+  description  String   @default("") // habit description, empty by default
+  timesPerWeek Int // how many days a week the goal is
+  createdAt    DateTime @default(now()) // when it was made
 
-  userId     String   @db.ObjectId
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  categoryId String   @db.ObjectId
-  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  userId     String   @db.ObjectId // id of the owner
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade) // the owner (if the user is deleted, their habits go too)
+  categoryId String   @db.ObjectId // id of the category
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade) // the category (if deleted, its habits go too)
 
-  checkIns CheckIn[]
-}
+  checkIns CheckIn[] // the days this habit was done
+} // end of Habit
 
-// one row per habit per day it was done
-model CheckIn {
-  id      String @id @default(auto()) @map("_id") @db.ObjectId
-  date    String // "2026-12-03"
-  habitId String @db.ObjectId
-  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+model CheckIn { // one row for each day a habit was done
+  id      String @id @default(auto()) @map("_id") @db.ObjectId // unique id, made automatically
+  date    String // the day, like "2026-12-03"
+  habitId String @db.ObjectId // id of the habit
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade) // the habit (if deleted, its check-ins go too)
 
-  @@unique([habitId, date])
-}
+  @@unique([habitId, date]) // a habit can only be ticked once per day
+} // end of CheckIn
 
-model Challenge {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  title        String
-  description  String
-  durationDays Int
-  createdAt    DateTime @default(now())
+model Challenge { // the challenges table
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId // unique id, made automatically
+  title        String // challenge title
+  description  String // challenge description
+  durationDays Int // how many days it lasts
+  createdAt    DateTime @default(now()) // when it was made
 
-  coachId String @db.ObjectId
-  coach   User   @relation("Coach", fields: [coachId], references: [id], onDelete: Cascade)
+  coachId String @db.ObjectId // id of the coach who made it
+  coach   User   @relation("Coach", fields: [coachId], references: [id], onDelete: Cascade) // the coach (if deleted, their challenges go too)
 
-  userIds      String[] @db.ObjectId
-  participants User[]   @relation("Participants", fields: [userIds], references: [id])
-}
+  userIds      String[] @db.ObjectId // ids of users who joined
+  participants User[]   @relation("Participants", fields: [userIds], references: [id]) // the users who joined
+} // end of Challenge

@@ -1,15 +1,15 @@
-// a category's colour name (stored in the database) -> its Tailwind background class (colours are in globals.css)
-export const categoryColors: Record<string, string> = {
-  health: "bg-health",
-  fitness: "bg-fitness",
-  learning: "bg-learning",
-  mind: "bg-mind",
-};
+// maps a category's colour name (saved in the database) to a background colour class
+export const categoryColors: Record<string, string> = { // colour name -> CSS class
+  health: "bg-health", // health colour
+  fitness: "bg-fitness", // fitness colour
+  learning: "bg-learning", // learning colour
+  mind: "bg-mind", // mind colour
+}; // end of categoryColors
 
-// a soft version of each category colour for list rows, deeper on hover
-export const categoryTints: Record<string, string> = {
-  health: "bg-health/25 hover:bg-health/40",
-  fitness: "bg-fitness/25 hover:bg-fitness/40",
-  learning: "bg-learning/25 hover:bg-learning/40",
-  mind: "bg-mind/25 hover:bg-mind/40",
-};
+// a lighter version of each colour for list rows, a bit darker when the mouse is over it
+export const categoryTints: Record<string, string> = { // colour name -> light CSS class
+  health: "bg-health/25 hover:bg-health/40", // light health colour
+  fitness: "bg-fitness/25 hover:bg-fitness/40", // light fitness colour
+  learning: "bg-learning/25 hover:bg-learning/40", // light learning colour
+  mind: "bg-mind/25 hover:bg-mind/40", // light mind colour
+}; // end of categoryTints
